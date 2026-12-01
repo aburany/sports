@@ -23,5 +23,7 @@ node_modules/
 # Made-up test files live under a fixtures/ folder and are allowed.
 /data/
 /inbox/
+# Public sample files from real devices: downloaded for tests, never committed.
+.public-samples/
 *.zip
 !**/fixtures/**/*.zip

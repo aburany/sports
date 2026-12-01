@@ -1,0 +1,96 @@
+{
+  "about": "Public FIT files from real devices, used to test the readers. They are NOT in git: they are other people's recordings and the repo's licence covers its code. scripts/fetch_public_samples.py downloads them from this exact commit and checks each checksum.",
+  "repo": "dtcooper/python-fitparse",
+  "commit": "d88bb6997138c38d0c578aeaaf4108df0711d1f6",
+  "folder": "tests/files",
+  "licence": "MIT",
+  "files": {
+    "Activity.fit": {
+      "sha256": "90bf03369eb0bf70275d3c2d3f9496d2b6fea54edd6ed03be271eb02b4e9ab93",
+      "expect": "activity"
+    },
+    "activity-small-fenix2-run.fit": {
+      "sha256": "a066d77db247c152c9583bddaecd33d36327bacc0821694ab795fe25671a8327",
+      "expect": "activity"
+    },
+    "garmin-edge-500-activity.fit": {
+      "sha256": "656b13b54ef57251503a050fa6c1c1f38e1374ba90aa414f9901cd9f1f6d383e",
+      "expect": "activity"
+    },
+    "garmin-fenix-5-run.fit": {
+      "sha256": "db12d0986f3b707802480d6a79bc6bf5d3061010ffe98a1b99115dd44e75f5be",
+      "expect": "activity"
+    },
+    "garmin-fenix-5-bike.fit": {
+      "sha256": "9206d34ba9c6283eb24337410c66d9d2f9b134d709ba2cf97bb5e20ae28f6314",
+      "expect": "activity"
+    },
+    "garmin-fenix-5-walk.fit": {
+      "sha256": "1a3e05a7379efc24c458080a3659b21c64b352ca1c5f7de13c687b3783835f38",
+      "expect": "activity"
+    },
+    "garmin-edge-820-bike.fit": {
+      "sha256": "ae4332ceec567ede98cb2cbb84b735a2f367908b7881ae15783acb2ccca6a8ec",
+      "expect": "activity"
+    },
+    "sample-activity-indoor-trainer.fit": {
+      "sha256": "1ec64427b0feaa8031e0832426164c1266ae5db939d0f45fcd00cd198c33f0b7",
+      "expect": "activity",
+      "note": "header CRC 0 (allowed: 'not computed')"
+    },
+    "2019-02-17-062644-ELEMNT-297E-195-0.fit": {
+      "sha256": "3f73dc39741c63f3883e2db9f80447f421a3845e7313d900a8ec66629b49a656",
+      "expect": "activity"
+    },
+    "coros-pace-2-cycling-misaligned-fields.fit": {
+      "sha256": "1a9c2923f7bc66fadfb812bb9cdf67891b0eb912cfba4da0a55f0e5d423a691d",
+      "expect": "activity"
+    },
+    "strava-android-app-201.10-b1218918.fit": {
+      "sha256": "87020eec113d654ff8a0ddd00518d50918b24a7b8025055bab9421e9d199a45a",
+      "expect": "error",
+      "code": "fit_integrity_failed",
+      "note": "cut short: the header declares 17 bytes more than the file holds"
+    },
+    "activity-large-fenxi2-multisport.fit": {
+      "sha256": "446a91e2b887fb510298a4dd9073263faaf9250db4f8fe70a9151f0877ffd5e0",
+      "expect": "activity",
+      "note": "timer events for the last leg only"
+    },
+    "developer-types-sample.fit": {
+      "sha256": "9722b5c99e0e7fe3b8371566b04e432679ec8d54d3519c67b5efebaf9f47259e",
+      "expect": "activity"
+    },
+    "compressed-speed-distance.fit": {
+      "sha256": "bdb23e5a3cde464f02932c0194c4194176001cd5951aed653d2dd5c1a6a04d79",
+      "expect": "error",
+      "code": "fit_unsupported_feature",
+      "note": "compressed timestamp headers (older devices); Garmin's Python SDK can't read them yet"
+    },
+    "event_timestamp.fit": {
+      "sha256": "d9eb932b12fe2d28f8cb0b1e18cd9701927cde0d1eb59edf806eabe9e1b7f4e9",
+      "expect": "activity"
+    },
+    "sample_mulitple_header.fit": {
+      "sha256": "910454f2718036f2aa8312a41a061231792a4569fc5f30e0c415ad4ebe0b13dd",
+      "expect": "activity"
+    },
+    "Settings.fit": {
+      "sha256": "dcf0cc53deddc77925052529dc1bbfc529dec41600833568473af98e986bfdbe",
+      "expect": "not_an_activity",
+      "note": "header CRC 0 (allowed: 'not computed')"
+    },
+    "MonitoringFile.fit": {
+      "sha256": "ba649a820fce71510540db8280958f0d1f966506d1f79e545bbdb573c79dfdc8",
+      "expect": "not_an_activity"
+    },
+    "activity-unexpected-eof.fit": {
+      "sha256": "0f0ed028e09aa3efb757c1e2e31b36a4225acdd579f049918b59cdf9ab049b46",
+      "expect": "error"
+    },
+    "activity-settings-corruptheader.fit": {
+      "sha256": "12c9b5bff880497f5bf2bf7235d50f4f632695384c96828dc500685d99c7c032",
+      "expect": "error"
+    }
+  }
+}

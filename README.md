@@ -27,4 +27,17 @@ The plan is in my Obsidian vault: `Personal/Training App/Training App — Plan.m
 
 ## Status
 
-Nothing is built yet. Session 1.1 (the engine) is next.
+- Session 1.1 done: the engine reads FIT, GPX and TCX files into second-by-second data. See
+  `engine/README.md`.
+- Next: session 1.2, the app on the NAS.
+
+## Working on it
+
+```
+uv sync                       # creates .venv with the system Python 3.12
+.venv/bin/pytest              # tests
+.venv/bin/ruff check engine && .venv/bin/mypy
+```
+
+uv only accepts packages published at least two weeks before the date in `pyproject.toml`
+(`exclude-newer`). Move that date on purpose when updating, and read what changed.

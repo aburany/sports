@@ -3,6 +3,9 @@
 Traps found while building it (Garmin SDK 21.221):
 - ``Decoder.is_fit()`` and ``check_integrity()`` read the stream to its end. A ``read()`` on the same
   decoder afterwards returns no messages and no errors, silently. So each step gets a fresh decoder.
+- ``check_integrity()`` rejects a header CRC of 0, which the FIT protocol allows ("not computed") and
+  which real devices write. So the integrity check is ours (``integrity_ok``).
+- Records with compressed timestamp headers (older devices) are "not currently supported".
 - Positions are semicircles (whole numbers): degrees = semicircles * 180 / 2**31.
 """
 
@@ -12,7 +15,7 @@ from collections.abc import Iterable, Mapping
 from datetime import datetime
 from typing import Any, cast
 
-from garmin_fit_sdk import Decoder, Stream
+from garmin_fit_sdk import CrcCalculator, Decoder, Stream
 
 from sports_engine.errors import EngineError, ErrorCode, Stage
 from sports_engine.model import DeviceTotals, PauseSource
@@ -28,22 +31,54 @@ def _decoder(data: bytes) -> Decoder:
     return Decoder(Stream.from_byte_array(bytearray(data)))
 
 
+def _crc(data: bytes, start: int, end: int) -> int:
+    return int(CrcCalculator.calculate_crc(data, start, end))
+
+
+def integrity_ok(data: bytes) -> bool:
+    """Header and file CRCs of every FIT file in ``data`` (devices may chain several in one file).
+
+    A header CRC of 0 means "not computed" and is accepted; any other value must match. The file CRC
+    must always match, and the file must hold exactly whole FIT files.
+    """
+    offset, files = 0, 0
+    while offset < len(data):
+        header_size = data[offset]
+        if header_size not in (12, 14) or len(data) - offset < header_size \
+                or data[offset + 8:offset + 12] != b".FIT":
+            return False
+        data_size = int.from_bytes(data[offset + 4:offset + 8], "little")
+        if header_size == 14:
+            header_crc = int.from_bytes(data[offset + 12:offset + 14], "little")
+            if header_crc not in (0, _crc(data, offset, offset + 12)):
+                return False
+        end = offset + header_size + data_size
+        if end + 2 > len(data) or int.from_bytes(data[end:end + 2], "little") != _crc(data, offset, end):
+            return False
+        offset, files = end + 2, files + 1
+    return files > 0
+
+
 def decode_fit(data: bytes) -> dict[str, list[dict[str, Any]]]:
     """Decode a FIT file into Garmin's message dictionary, after the header and CRC checks."""
     try:
         if not _decoder(data).is_fit():
             raise EngineError(ErrorCode.FIT_HEADER_INVALID, Stage.FIT)
-        if not _decoder(data).check_integrity():
+        if not integrity_ok(data):
             raise EngineError(ErrorCode.FIT_INTEGRITY_FAILED, Stage.FIT)
-        messages, errors = _decoder(data).read()
+        messages, errors = _decoder(data).read(enable_crc_check=False)  # checked above
     except EngineError:
         raise
     except Exception as exc:
         # Every library failure becomes our own code; its message could quote a value from the file.
         raise EngineError(ErrorCode.FIT_DECODE_FAILED, Stage.FIT, cause=exc) from exc
     if errors:
-        raise EngineError(ErrorCode.FIT_DECODE_FAILED, Stage.FIT, {"decoder_errors": len(errors)},
-                          cause=errors[0])
+        # The SDK's text is only used to pick a code here; it never leaves this function.
+        unsupported = any("compressed timestamp" in str(error).lower() for error in errors)
+        raise EngineError(
+            ErrorCode.FIT_UNSUPPORTED_FEATURE if unsupported else ErrorCode.FIT_DECODE_FAILED, Stage.FIT,
+            {"compressed_timestamps": 1} if unsupported else {"decoder_errors": len(errors)},
+            cause=errors[0])
     # Garmin types this as a TypedDict of known message lists; we read it as plain lists of dicts.
     return cast(dict[str, list[dict[str, Any]]], dict(messages))
 
