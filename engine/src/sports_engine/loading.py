@@ -32,11 +32,15 @@ class LoadedFile:
 
 def load_path(path: Path, *, max_bytes: int = MAX_INPUT_BYTES,
               max_decompressed: int = MAX_DECOMPRESSED_BYTES) -> LoadedFile:
-    size = path.stat().st_size
-    if size > max_bytes:
-        raise EngineError(ErrorCode.FILE_TOO_LARGE, Stage.LOAD, {"limit_bytes": max_bytes})
-    with path.open("rb") as handle:
-        raw = handle.read(max_bytes + 1)
+    try:
+        size = path.stat().st_size
+        if size > max_bytes:
+            raise EngineError(ErrorCode.FILE_TOO_LARGE, Stage.LOAD, {"limit_bytes": max_bytes})
+        with path.open("rb") as handle:
+            raw = handle.read(max_bytes + 1)
+    except OSError as exc:
+        # The OS message holds the full path, and export file names can hold the account name or id.
+        raise EngineError(ErrorCode.FILE_UNREADABLE, Stage.LOAD, cause=exc) from exc
     return load_bytes(raw, max_bytes=max_bytes, max_decompressed=max_decompressed)
 
 

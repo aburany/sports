@@ -12,8 +12,11 @@ out by the engine and the file's own totals kept next to them. Plain Python: no 
 
 - **Pauses.** In FIT only timer events are pauses. If a FIT file's timer events explain less than half of
   the device's own timer time, they are incomplete (seen in multisport files) and the whole recording
-  counts. GPX and TCX have no timer events: a new segment, or a gap of more than 30 s, is a pause. A shorter
-  gap is missing data (watches skip seconds), filled in on the 1 Hz grid.
+  counts (`timer_events_incomplete`). Between half and the device's time minus 5 % (or 30 s), they are
+  kept but counted (`timer_differs_from_device`). The 50 % line comes from one real file: the import
+  report's counts will show whether it holds. GPX and TCX have no timer events: a new segment, or a gap
+  of more than 30 s, is a pause. A shorter gap is missing data (watches skip seconds), filled in on the
+  1 Hz grid.
 - **The 1 Hz grid** covers the whole recording. Paused seconds are inactive and empty; cumulative distance
   is carried through them. Gaps over 30 s inside timer time stay empty.
 - **Distance** is the file's cumulative distance when it has one ("device"), else built from GPS ("gps").
@@ -22,8 +25,10 @@ out by the engine and the file's own totals kept next to them. Plain Python: no 
   cross-checks.
 - **Errors carry no values.** Every failure leaves the engine as `EngineError`: a fixed code, the stage,
   whole-number counts and a class name. A library's message never reaches its text or its report,
-  because it may quote a position or a serial number. `tests/test_privacy.py` plants marker values and
-  checks that none of them leaks, also from `structure`.
+  because it may quote a position or a serial number. The same goes for file paths: an unreadable file
+  gives `file_unreadable` without its path, as export file names can hold the account name.
+  `tests/test_privacy.py` plants marker values (also in file names) and checks that none of them leaks,
+  also from `structure` and the command line.
 - **Files are untrusted.** Size limits before and during gzip unpacking; XML through defusedxml (no DTDs,
   entities or external references); nothing is ever run from a file.
 - **Same file, same result.** Every derived number will store `ENGINE_VERSION`; bump it when a result
@@ -51,7 +56,12 @@ out by the engine and the file's own totals kept next to them. Plain Python: no 
 
 Expected numbers in `tests/test_known_answers.py` are worked out by hand from the scenario (speed × time,
 sums of seconds), never computed by engine code. `sports_engine.testing.synth` builds the made-up files
-(FIT through Garmin's encoder, GPX and TCX as text).
+(FIT through Garmin's encoder, GPX and TCX as text). It places points with the engine's own Earth
+radius, so `tests/test_reference_values.py` checks distance, time zones and positions against
+hand-written files and outside constants instead.
+
+GPX is read with defusedxml directly (the plan named gpxpy): GPX is simple, and one hardened XML path
+for GPX and TCX is easier to keep safe than a second library.
 
 Real-device files: `.venv/bin/python -I engine/scripts/fetch_public_samples.py` downloads 20 public FIT
 files from a pinned commit of python-fitparse (MIT), each checked against its sha256, into

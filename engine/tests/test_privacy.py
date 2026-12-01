@@ -8,14 +8,18 @@ report must be free of all markers.
 
 from __future__ import annotations
 
+import contextlib
 import gzip
+import io
 import json
 from collections.abc import Iterator
 from datetime import UTC, datetime
+from pathlib import Path
 
 import pytest
 
-from sports_engine.errors import EngineError
+from sports_engine import cli
+from sports_engine.errors import EngineError, ErrorCode
 from sports_engine.loading import load_bytes
 from sports_engine.pipeline import read_activity
 from sports_engine.structure import describe
@@ -81,8 +85,30 @@ def test_markers_really_are_in_the_files() -> None:
     assert b"47.1234" in FILES["gpx"]
 
 
+def test_an_unreadable_path_never_shows_its_name(tmp_path: Path) -> None:
+    missing = tmp_path / "export_ZZMARKERZZ_987650123" / "activity_1999.fit"
+    folder = tmp_path / "activity_ZZMARKERZZ.fit"
+    folder.mkdir()  # a folder where a file is expected
+    for path in (missing, folder):
+        with pytest.raises(EngineError) as caught:
+            read_activity(path)
+        assert caught.value.code == ErrorCode.FILE_UNREADABLE
+        assert_clean(str(caught.value))
+        assert_clean(json.dumps(caught.value.report()))
+        assert_clean(json.dumps(main_output(path)))
+
+
+def main_output(path: Path) -> dict[str, object]:
+    """What the command line prints for this path (it prints the error report)."""
+    buffer = io.StringIO()
+    with contextlib.redirect_stdout(buffer):
+        assert cli.main(["inspect", str(path)]) == 2
+    printed: dict[str, object] = json.loads(buffer.getvalue())
+    return printed
+
+
 def test_error_counts_refuse_anything_but_whole_numbers() -> None:
-    from sports_engine.errors import ErrorCode, Stage
+    from sports_engine.errors import Stage
 
     with pytest.raises(TypeError):
         EngineError(ErrorCode.INTERNAL, Stage.LOAD, {"name": "a value"})  # type: ignore[dict-item]

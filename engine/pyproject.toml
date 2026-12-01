@@ -13,8 +13,6 @@ dependencies = [
 sports-engine = "sports_engine.cli:main"
 
 [build-system]
-requires = ["hatchling>=1.25"]
-build-backend = "hatchling.build"
-
-[tool.hatch.build.targets.wheel]
-packages = ["src/sports_engine"]
+# uv's own build backend, bundled in the uv executable: building downloads nothing.
+requires = ["uv_build>=0.13.8,<0.14"]
+build-backend = "uv_build"

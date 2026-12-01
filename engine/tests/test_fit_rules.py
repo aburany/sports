@@ -6,7 +6,7 @@ import pytest
 from garmin_fit_sdk import CrcCalculator
 
 from sports_engine.errors import EngineError, ErrorCode
-from sports_engine.model import PauseSource
+from sports_engine.model import DeviceTotals, PauseSource
 from sports_engine.pipeline import read_activity
 from sports_engine.readers.common import ReaderOutput, SampleBuffer
 from sports_engine.readers.fit import integrity_ok
@@ -44,17 +44,30 @@ def test_chained_fit_files_pass_the_integrity_check() -> None:
     assert not integrity_ok(FIT + b"\x00")
 
 
-def test_timer_events_that_explain_too_little_are_not_trusted() -> None:
-    from sports_engine.model import DeviceTotals
-
+def _thousand_seconds(events_start: float) -> ReaderOutput:
     samples = SampleBuffer()
     for second in range(0, 1001):
         samples.add(1_000_000.0 + second, {"heart_rate": 140.0})
-    # One start/stop pair covering 100 s, while the device says its timer ran 1000 s.
-    out = ReaderOutput(samples=samples, pause_source=PauseSource.TIMER_EVENTS,
-                       timer_events=[(1_000_900.0, "start"), (1_001_000.0, "stop")],
-                       device_totals=DeviceTotals(timer_s=1000.0))
-    track = build_track(out)
+    # One start/stop pair, while the device says its timer ran 1000 s.
+    return ReaderOutput(samples=samples, pause_source=PauseSource.TIMER_EVENTS,
+                        timer_events=[(events_start, "start"), (1_001_000.0, "stop")],
+                        device_totals=DeviceTotals(timer_s=1000.0))
+
+
+def test_timer_events_that_explain_too_little_are_not_trusted() -> None:
+    track = build_track(_thousand_seconds(1_000_900.0))  # events cover 100 s of 1000
     assert track.pause_source == PauseSource.NONE
     assert track.active == ((1_000_000.0, 1_001_000.0),)
     assert track.dropped == {"timer_events_incomplete": 1}
+
+
+def test_timer_events_that_explain_most_are_kept_but_the_gap_is_counted() -> None:
+    track = build_track(_thousand_seconds(1_000_400.0))  # events cover 600 s of 1000
+    assert track.pause_source == PauseSource.TIMER_EVENTS
+    assert track.active == ((1_000_400.0, 1_001_000.0),)
+    assert track.dropped == {"timer_differs_from_device": 1}
+
+
+def test_timer_events_that_match_the_device_leave_no_note() -> None:
+    track = build_track(_thousand_seconds(1_000_010.0))  # 990 s of 1000: within tolerance
+    assert track.dropped == {}

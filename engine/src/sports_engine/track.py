@@ -49,12 +49,16 @@ def build_track(out: ReaderOutput) -> RawTrack:
         active = _intervals_from_events(out.timer_events, float(t[0]), float(t[-1]))
         source = PauseSource.TIMER_EVENTS
         device_timer = out.device_totals.timer_s
-        if device_timer and sum(b - a for a, b in active) < 0.5 * device_timer:
+        event_timer = sum(b - a for a, b in active)
+        if device_timer and event_timer < 0.5 * device_timer:
             # Some firmware (seen: a Fenix 2 multisport file) writes timer events for one leg only.
             # Events that explain less than half the device's own timer time can't be trusted.
             active = [(float(t[0]), float(t[-1]))]
             source = PauseSource.NONE
             dropped["timer_events_incomplete"] += 1
+        elif device_timer and abs(event_timer - device_timer) > max(30.0, 0.05 * device_timer):
+            # Kept, but counted: the import report shows how often our timer and the device's differ.
+            dropped["timer_differs_from_device"] += 1
     elif out.segments:
         active = _intervals_from_segments(out.samples.t, out.segments)
         source = PauseSource.SEGMENTS

@@ -3,7 +3,8 @@
 For FIT: each message type with its count and the names of the fields it carries.
 For GPX/TCX: each element path with its count, and the attribute names used.
 Names come from Garmin's profile or the XML schema; anything that doesn't look like a plain name is
-replaced, so a value can't hide in a name.
+replaced, so a value can't hide in a name. Message and field numbers Garmin's profile doesn't know are
+kept as numbers: they are ids, not values, and the import inventories need them.
 """
 
 from __future__ import annotations
@@ -19,7 +20,7 @@ from sports_engine.readers import xmlsafe
 from sports_engine.readers.fit import decode_fit, fit_file_type
 from sports_engine.version import ENGINE_VERSION
 
-_PLAIN_NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_.-]{0,63}")
+_PLAIN_NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_.-]{0,63}|[0-9]{1,5}")
 _MAX_DEPTH = 8
 
 

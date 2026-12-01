@@ -39,5 +39,9 @@ uv sync                       # creates .venv with the system Python 3.12
 .venv/bin/ruff check engine && .venv/bin/mypy
 ```
 
-uv only accepts packages published at least two weeks before the date in `pyproject.toml`
-(`exclude-newer`). Move that date on purpose when updating, and read what changed.
+Supply chain:
+- uv only takes packages published before the date in `pyproject.toml` (`exclude-newer`). Keep that
+  date at least two weeks in the past. Move it on purpose when updating, and read what changed.
+- `uv.lock` pins every package with hashes. The engine builds with `uv_build`, which is part of uv
+  itself, so building downloads nothing.
+- uv itself was installed from github.com and checked against the checksum GitHub's API gives.

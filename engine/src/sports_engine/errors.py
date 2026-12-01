@@ -17,6 +17,7 @@ from sports_engine.version import ENGINE_VERSION
 
 
 class ErrorCode(StrEnum):
+    FILE_UNREADABLE = "file_unreadable"
     EMPTY_FILE = "empty_file"
     FILE_TOO_LARGE = "file_too_large"
     DECOMPRESSED_TOO_LARGE = "decompressed_too_large"

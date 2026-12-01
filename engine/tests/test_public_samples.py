@@ -70,7 +70,7 @@ def test_real_broken_file_gives_a_typed_error(name: str) -> None:
         assert caught.value.code == ErrorCode(expected)
 
 
-PLAIN_NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_.-]{0,63}|\(other\)")
+PLAIN_NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_.-]{0,63}|[0-9]{1,5}|\(other\)")
 
 
 def _leaves(node: object) -> list[object]:

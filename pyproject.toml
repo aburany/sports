@@ -12,9 +12,13 @@ sports-engine = { workspace = true }
 package = false
 # Use the system Python; never download one.
 python-downloads = "never"
-# Supply-chain guard: only packages published at least two weeks before this date are allowed.
-# Move it forward on purpose when updating dependencies, and read what changed.
+# Supply-chain guard: uv only takes packages published before this date. Keep the date at least two
+# weeks in the past, so a freshly published bad release can't get in. Move it on purpose when
+# updating dependencies, and read what changed.
 exclude-newer = "2026-11-16T00:00:00Z"
+# uv.lock pins every runtime and dev package with hashes, but not build tools. The engine therefore
+# builds with "uv_build", which is part of the uv executable itself: nothing is downloaded to build it.
+# Any build tool added later must come with a hash (tool.uv.build-constraint-dependencies).
 
 [tool.uv.workspace]
 members = ["engine"]
