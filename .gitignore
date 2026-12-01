@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Node
+node_modules/
+
+# Local settings and secrets
+.env
+.env.*
+!.env.example
+
+# Real data never belongs in this repo (see README). These guard the usual places it could land.
+# Made-up test files live under a fixtures/ folder and are allowed.
+/data/
+/inbox/
+*.zip
+!**/fixtures/**/*.zip
