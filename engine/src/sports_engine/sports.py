@@ -1,0 +1,31 @@
+"""Sport families: one name per kind of training, whatever the file calls it."""
+
+from __future__ import annotations
+
+# FIT sport names (Garmin profile), plus the words GPX and TCX files use.
+_FAMILY = {
+    "running": "run", "run": "run", "trail_running": "run", "9": "run",
+    "cycling": "ride", "biking": "ride", "ride": "ride", "e_biking": "ride", "1": "ride",
+    "swimming": "swim", "swim": "swim",
+    "walking": "walk_hike", "hiking": "walk_hike", "walk": "walk_hike", "hike": "walk_hike",
+    "cross_country_skiing": "ski", "alpine_skiing": "ski", "snowboarding": "ski", "backcountry_skiing": "ski",
+    "rowing": "row", "paddling": "row", "kayaking": "row", "stand_up_paddleboarding": "row",
+    "multisport": "multisport", "transition": "multisport",
+}
+_STRENGTH_SUB = {"strength_training", "cardio_training", "hiit", "yoga", "pilates"}
+_INDOOR_SUB = {
+    "treadmill", "indoor_cycling", "spin", "virtual_activity", "indoor_running", "lap_swimming",
+    "indoor_rowing", "indoor_walking", "indoor_skiing", "elliptical", "stair_climbing",
+}
+
+
+def family(sport: str | None, sub_sport: str | None) -> str:
+    if sub_sport in _STRENGTH_SUB:
+        return "strength"
+    if sport is None:
+        return "other"
+    return _FAMILY.get(sport, "other")
+
+
+def is_indoor(sub_sport: str | None, has_gps: bool) -> bool:
+    return sub_sport in _INDOOR_SUB or not has_gps

@@ -1,0 +1,90 @@
+"""The leak test: what the engine says about a file, when it fails or when it describes it, must not
+contain values from the file.
+
+Marker values (a serial number, a device name, a place, a date, power and altitude figures) are planted
+in made-up files. The files are then broken in many ways. Every error text, error report and structure
+report must be free of all markers.
+"""
+
+from __future__ import annotations
+
+import gzip
+import json
+from collections.abc import Iterator
+from datetime import UTC, datetime
+
+import pytest
+
+from sports_engine.errors import EngineError
+from sports_engine.loading import load_bytes
+from sports_engine.pipeline import read_activity
+from sports_engine.structure import describe
+from sports_engine.testing.synth import Leg, Pause, Scenario, to_fit, to_gpx, to_tcx
+
+MARKERS = ["987650123", "ZZMARKERZZ", "47.1234", "19.6543", "2031", "1999", "4321"]
+
+SCENARIO = Scenario(
+    (Leg(600, 3.0, heart_rate=150, power=1999, cadence=85, climb_m=12), Pause(60), Leg(600, 3.0, power=1999)),
+    start=datetime(2031, 7, 15, 6, 0, tzinfo=UTC),
+    origin=(47.123456, 19.654321),
+    start_altitude_m=4321.0,
+    serial_number=987650123,
+    product_name="ZZMARKERZZ",
+)
+FILES = {"fit": to_fit(SCENARIO), "gpx": to_gpx(SCENARIO), "tcx": to_tcx(SCENARIO)}
+
+
+def broken_versions(data: bytes) -> Iterator[bytes]:
+    for keep in (12, 13, 40, len(data) // 4, len(data) // 2, len(data) - 2):
+        yield data[:keep]
+    for position in (14, 30, len(data) // 3, len(data) // 2, len(data) - 1):
+        flipped = bytearray(data)
+        flipped[position] ^= 0x5A
+        yield bytes(flipped)
+    yield gzip.compress(data)[:-10]
+    yield data + b"\x00garbage"
+
+
+def assert_clean(text: str) -> None:
+    for marker in MARKERS:
+        assert marker not in text, f"marker {marker!r} leaked"
+
+
+@pytest.mark.parametrize("fmt", list(FILES))
+def test_errors_never_carry_values(fmt: str) -> None:
+    failures = 0
+    for data in broken_versions(FILES[fmt]):
+        try:
+            read_activity(data)
+        except EngineError as error:
+            failures += 1
+            assert_clean(str(error))
+            assert_clean(repr(error))
+            assert_clean(json.dumps(error.report()))
+    assert failures > 5  # most broken versions must fail; the test is meaningless otherwise
+
+
+@pytest.mark.parametrize("fmt", list(FILES))
+def test_structure_report_has_no_values(fmt: str) -> None:
+    report = describe(load_bytes(FILES[fmt]))
+    assert_clean(json.dumps(report, default=str))
+
+
+def test_markers_really_are_in_the_files() -> None:
+    # Guards the test itself: if the markers weren't in the data, the checks above would prove nothing.
+    activity = read_activity(FILES["fit"])
+    assert activity.identity.serial_number == 987650123
+    assert activity.identity.product == "ZZMARKERZZ"
+    assert activity.summary.start_time.year == 2031
+    assert activity.summary.max_power == 1999
+    assert b"2031-07-15" in FILES["gpx"]
+    assert b"47.1234" in FILES["gpx"]
+
+
+def test_error_counts_refuse_anything_but_whole_numbers() -> None:
+    from sports_engine.errors import ErrorCode, Stage
+
+    with pytest.raises(TypeError):
+        EngineError(ErrorCode.INTERNAL, Stage.LOAD, {"name": "a value"})  # type: ignore[dict-item]
+    with pytest.raises(TypeError):
+        EngineError(ErrorCode.INTERNAL, Stage.LOAD, {"has space": 1})

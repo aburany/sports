@@ -1,0 +1,52 @@
+[project]
+name = "sports"
+version = "0.0.0"
+description = "Workspace root of the training app. The code lives in the member packages."
+requires-python = ">=3.12"
+dependencies = ["sports-engine"]
+
+[tool.uv.sources]
+sports-engine = { workspace = true }
+
+[tool.uv]
+package = false
+# Use the system Python; never download one.
+python-downloads = "never"
+# Supply-chain guard: only packages published at least two weeks before this date are allowed.
+# Move it forward on purpose when updating dependencies, and read what changed.
+exclude-newer = "2026-11-16T00:00:00Z"
+
+[tool.uv.workspace]
+members = ["engine"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ruff>=0.14",
+    "mypy>=1.18",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "BLE", "RET", "SIM", "PT", "RUF"]
+ignore = ["S101"]  # assert is fine in tests
+
+[tool.ruff.lint.isort]
+known-first-party = ["sports_engine"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+packages = ["sports_engine"]
+mypy_path = "engine/src"
+
+[[tool.mypy.overrides]]
+module = ["garmin_fit_sdk", "garmin_fit_sdk.*", "defusedxml", "defusedxml.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["engine/tests"]
+addopts = "-ra --strict-markers"

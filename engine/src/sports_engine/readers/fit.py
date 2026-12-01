@@ -1,0 +1,171 @@
+"""FIT reader, on Garmin's official FIT SDK.
+
+Traps found while building it (Garmin SDK 21.221):
+- ``Decoder.is_fit()`` and ``check_integrity()`` read the stream to its end. A ``read()`` on the same
+  decoder afterwards returns no messages and no errors, silently. So each step gets a fresh decoder.
+- Positions are semicircles (whole numbers): degrees = semicircles * 180 / 2**31.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Iterable, Mapping
+from datetime import datetime
+from typing import Any, cast
+
+from garmin_fit_sdk import Decoder, Stream
+
+from sports_engine.errors import EngineError, ErrorCode, Stage
+from sports_engine.model import DeviceTotals, PauseSource
+from sports_engine.readers.common import ReaderOutput, SampleBuffer, TimerEventKind, epoch, number
+
+SEMICIRCLE_TO_DEG = 180.0 / 2**31
+
+_START_EVENTS = {"start"}
+_STOP_EVENTS = {"stop", "stop_all", "stop_disable", "stop_disable_all"}
+
+
+def _decoder(data: bytes) -> Decoder:
+    return Decoder(Stream.from_byte_array(bytearray(data)))
+
+
+def decode_fit(data: bytes) -> dict[str, list[dict[str, Any]]]:
+    """Decode a FIT file into Garmin's message dictionary, after the header and CRC checks."""
+    try:
+        if not _decoder(data).is_fit():
+            raise EngineError(ErrorCode.FIT_HEADER_INVALID, Stage.FIT)
+        if not _decoder(data).check_integrity():
+            raise EngineError(ErrorCode.FIT_INTEGRITY_FAILED, Stage.FIT)
+        messages, errors = _decoder(data).read()
+    except EngineError:
+        raise
+    except Exception as exc:
+        # Every library failure becomes our own code; its message could quote a value from the file.
+        raise EngineError(ErrorCode.FIT_DECODE_FAILED, Stage.FIT, cause=exc) from exc
+    if errors:
+        raise EngineError(ErrorCode.FIT_DECODE_FAILED, Stage.FIT, {"decoder_errors": len(errors)},
+                          cause=errors[0])
+    # Garmin types this as a TypedDict of known message lists; we read it as plain lists of dicts.
+    return cast(dict[str, list[dict[str, Any]]], dict(messages))
+
+
+def fit_file_type(messages: Mapping[str, list[dict[str, Any]]]) -> str | None:
+    file_ids = messages.get("file_id_mesgs") or []
+    kind = file_ids[0].get("type") if file_ids else None
+    return str(kind) if kind is not None else None
+
+
+def read_fit(data: bytes) -> ReaderOutput:
+    messages = decode_fit(data)
+    fit_type = fit_file_type(messages)
+    if fit_type != "activity":
+        raise EngineError(ErrorCode.NOT_AN_ACTIVITY, Stage.FIT)
+
+    samples = SampleBuffer()
+    for record in messages.get("record_mesgs") or []:
+        moment = record.get("timestamp")
+        if not isinstance(moment, datetime):
+            samples.dropped["no_timestamp"] += 1
+            continue
+        lat, lon = number(record.get("position_lat")), number(record.get("position_long"))
+        samples.add(epoch(moment), {
+            "lat": lat * SEMICIRCLE_TO_DEG if lat is not None and lon is not None else None,
+            "lon": lon * SEMICIRCLE_TO_DEG if lat is not None and lon is not None else None,
+            "altitude": _first_number(record, "enhanced_altitude", "altitude"),
+            "distance": number(record.get("distance")),
+            "speed": _first_number(record, "enhanced_speed", "speed"),
+            "heart_rate": number(record.get("heart_rate")),
+            "cadence": number(record.get("cadence")),
+            "power": number(record.get("power")),
+            "temperature": number(record.get("temperature")),
+        })
+
+    events: list[tuple[float, TimerEventKind]] = []
+    for event in messages.get("event_mesgs") or []:
+        moment = event.get("timestamp")
+        if event.get("event") != "timer" or not isinstance(moment, datetime):
+            continue
+        kind = event.get("event_type")
+        if kind in _START_EVENTS:
+            events.append((epoch(moment), "start"))
+        elif kind in _STOP_EVENTS:
+            events.append((epoch(moment), "stop"))
+
+    sessions = messages.get("session_mesgs") or []
+    sport, sub_sport = _sport(sessions, messages.get("sport_mesgs") or [])
+    file_id = (messages.get("file_id_mesgs") or [{}])[0]
+    created = file_id.get("time_created")
+    serial = file_id.get("serial_number")
+    return ReaderOutput(
+        samples=samples,
+        pause_source=PauseSource.TIMER_EVENTS if events else PauseSource.NONE,
+        timer_events=events,
+        sport=sport,
+        sub_sport=sub_sport,
+        device_totals=_device_totals(sessions),
+        fit_type=fit_type,
+        manufacturer=_text(file_id.get("manufacturer")),
+        product=_text(file_id.get("garmin_product") or file_id.get("product_name") or file_id.get("product")),
+        serial_number=serial if isinstance(serial, int) and not isinstance(serial, bool) else None,
+        time_created=created if isinstance(created, datetime) else None,
+    )
+
+
+def _first_number(message: Mapping[str, Any], *names: str) -> float | None:
+    for name in names:
+        value = number(message.get(name))
+        if value is not None:
+            return value
+    return None
+
+
+def _text(value: object) -> str | None:
+    return None if value is None else str(value)
+
+
+def _sport(sessions: list[dict[str, Any]], sports: list[dict[str, Any]]) -> tuple[str | None, str | None]:
+    source = sessions or sports
+    pairs = {(_text(m.get("sport")), _text(m.get("sub_sport"))) for m in source}
+    if not pairs:
+        return None, None
+    if len({sport for sport, _ in pairs}) > 1:
+        return "multisport", None
+    if len(pairs) == 1:
+        return next(iter(pairs))
+    return next(iter(pairs))[0], None
+
+
+def _device_totals(sessions: list[dict[str, Any]]) -> DeviceTotals:
+    if not sessions:
+        return DeviceTotals()
+
+    def total(name: str) -> float | None:
+        values = [v for v in (number(s.get(name)) for s in sessions) if v is not None]
+        return sum(values) if values else None
+
+    def maximum(name: str) -> float | None:
+        values = [v for v in (number(s.get(name)) for s in sessions) if v is not None]
+        return max(values) if values else None
+
+    return DeviceTotals(
+        elapsed_s=total("total_elapsed_time"),
+        timer_s=total("total_timer_time"),
+        distance_m=total("total_distance"),
+        ascent_m=total("total_ascent"),
+        descent_m=total("total_descent"),
+        avg_heart_rate=_timer_weighted(sessions, "avg_heart_rate"),
+        max_heart_rate=maximum("max_heart_rate"),
+        avg_power=_timer_weighted(sessions, "avg_power"),
+        calories=total("total_calories"),
+    )
+
+
+def _timer_weighted(sessions: Iterable[dict[str, Any]], name: str) -> float | None:
+    weighted, weight = 0.0, 0.0
+    for session in sessions:
+        value, timer = number(session.get(name)), number(session.get("total_timer_time"))
+        if value is None:
+            continue
+        w = timer if timer and timer > 0 else 1.0
+        weighted += value * w
+        weight += w
+    return weighted / weight if weight else None
