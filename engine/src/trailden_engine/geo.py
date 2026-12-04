@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from wolftrail_engine.model import FloatArray
+from trailden_engine.model import FloatArray
 
 # Mean Earth radius (IUGG). The test-file builder places points with the same radius.
 EARTH_RADIUS_M = 6_371_008.8

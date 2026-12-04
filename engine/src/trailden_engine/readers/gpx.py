@@ -6,10 +6,10 @@ also treats a long gap inside a segment as a pause.
 
 from __future__ import annotations
 
-from wolftrail_engine.errors import EngineError, ErrorCode, Stage
-from wolftrail_engine.model import PauseSource
-from wolftrail_engine.readers import xmlsafe
-from wolftrail_engine.readers.common import ReaderOutput, SampleBuffer, parse_iso_time
+from trailden_engine.errors import EngineError, ErrorCode, Stage
+from trailden_engine.model import PauseSource
+from trailden_engine.readers import xmlsafe
+from trailden_engine.readers.common import ReaderOutput, SampleBuffer, parse_iso_time
 
 _EXTENSIONS = {"hr", "cad", "atemp", "temp", "power", "watts", "speed"}
 

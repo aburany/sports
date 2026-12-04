@@ -12,7 +12,7 @@ from xml.etree.ElementTree import Element, ParseError
 from defusedxml import DefusedXmlException
 from defusedxml.ElementTree import fromstring
 
-from wolftrail_engine.errors import EngineError, ErrorCode, Stage
+from trailden_engine.errors import EngineError, ErrorCode, Stage
 
 
 def parse(data: bytes, stage: Stage) -> Element:

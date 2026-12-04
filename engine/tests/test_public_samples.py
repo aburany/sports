@@ -13,10 +13,10 @@ from pathlib import Path
 
 import pytest
 
-from wolftrail_engine.errors import EngineError, ErrorCode
-from wolftrail_engine.loading import load_bytes
-from wolftrail_engine.pipeline import read_activity
-from wolftrail_engine.structure import describe
+from trailden_engine.errors import EngineError, ErrorCode
+from trailden_engine.loading import load_bytes
+from trailden_engine.pipeline import read_activity
+from trailden_engine.structure import describe
 
 HERE = Path(__file__).parent
 MANIFEST = json.loads((HERE / "public_samples.json").read_text())

@@ -11,9 +11,9 @@ from collections.abc import Callable
 import numpy as np
 import pytest
 
-from wolftrail_engine.model import Activity, PauseSource, SourceFormat
-from wolftrail_engine.pipeline import read_activity
-from wolftrail_engine.testing.synth import Leg, Pause, Scenario, to_fit, to_gpx, to_tcx
+from trailden_engine.model import Activity, PauseSource, SourceFormat
+from trailden_engine.pipeline import read_activity
+from trailden_engine.testing.synth import Leg, Pause, Scenario, to_fit, to_gpx, to_tcx
 
 WRITERS: dict[str, Callable[[Scenario], bytes]] = {"fit": to_fit, "gpx": to_gpx, "tcx": to_tcx}
 ALL_FORMATS = ["fit", "gpx", "tcx"]

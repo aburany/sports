@@ -12,8 +12,8 @@ import zlib
 from dataclasses import dataclass
 from pathlib import Path
 
-from wolftrail_engine.errors import EngineError, ErrorCode, Stage
-from wolftrail_engine.model import SourceFormat
+from trailden_engine.errors import EngineError, ErrorCode, Stage
+from trailden_engine.model import SourceFormat
 
 MAX_INPUT_BYTES = 64 * 1024 * 1024
 MAX_DECOMPRESSED_BYTES = 256 * 1024 * 1024

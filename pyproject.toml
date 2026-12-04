@@ -1,13 +1,13 @@
 [project]
-name = "wolftrail"
+name = "trailden"
 version = "0.0.0"
 description = "Workspace root of the training app. The code lives in the member packages."
 requires-python = ">=3.12"
-dependencies = ["wolftrail-engine", "wolftrail-connectors"]
+dependencies = ["trailden-engine", "trailden-connectors"]
 
 [tool.uv.sources]
-wolftrail-engine = { workspace = true }
-wolftrail-connectors = { workspace = true }
+trailden-engine = { workspace = true }
+trailden-connectors = { workspace = true }
 
 [tool.uv]
 package = false
@@ -41,12 +41,12 @@ select = ["E", "F", "W", "I", "B", "UP", "S", "BLE", "RET", "SIM", "PT", "RUF"]
 ignore = ["S101"]  # assert is fine in tests
 
 [tool.ruff.lint.isort]
-known-first-party = ["wolftrail_engine", "wolftrail_connectors"]
+known-first-party = ["trailden_engine", "trailden_connectors"]
 
 [tool.mypy]
 python_version = "3.12"
 strict = true
-packages = ["wolftrail_engine", "wolftrail_connectors"]
+packages = ["trailden_engine", "trailden_connectors"]
 mypy_path = "engine/src:connectors/src"
 
 [[tool.mypy.overrides]]

@@ -11,7 +11,7 @@ import math
 
 import numpy as np
 
-from wolftrail_engine.model import BoolArray, FloatArray, RawTrack, Streams1Hz
+from trailden_engine.model import BoolArray, FloatArray, RawTrack, Streams1Hz
 
 MAX_INTERP_GAP_S = 30.0
 

@@ -17,9 +17,9 @@ from typing import Any, cast
 
 from garmin_fit_sdk import CrcCalculator, Decoder, Stream
 
-from wolftrail_engine.errors import EngineError, ErrorCode, Stage
-from wolftrail_engine.model import DeviceTotals, PauseSource
-from wolftrail_engine.readers.common import ReaderOutput, SampleBuffer, TimerEventKind, epoch, number
+from trailden_engine.errors import EngineError, ErrorCode, Stage
+from trailden_engine.model import DeviceTotals, PauseSource
+from trailden_engine.readers.common import ReaderOutput, SampleBuffer, TimerEventKind, epoch, number
 
 SEMICIRCLE_TO_DEG = 180.0 / 2**31
 

@@ -1,15 +1,15 @@
 [project]
-name = "wolftrail-connectors"
-version = "0.1.1"
+name = "trailden-connectors"
+version = "0.1.2"
 description = "Talks to outside services (Garmin first). Plain Python, no web code."
 requires-python = ">=3.12"
-dependencies = ["wolftrail-engine"]
+dependencies = ["trailden-engine"]
 
 [project.scripts]
-wolftrail-garmin-check = "wolftrail_connectors.garmin_check:main"
+trailden-garmin-check = "trailden_connectors.garmin_check:main"
 
 [tool.uv.sources]
-wolftrail-engine = { workspace = true }
+trailden-engine = { workspace = true }
 
 [build-system]
 # uv's own build backend, bundled in the uv executable: building downloads nothing.

@@ -6,8 +6,8 @@ import gzip
 
 import numpy as np
 
-from wolftrail_engine.pipeline import read_activity
-from wolftrail_engine.testing.synth import Leg, Pause, Scenario, to_fit, to_gpx
+from trailden_engine.pipeline import read_activity
+from trailden_engine.testing.synth import Leg, Pause, Scenario, to_fit, to_gpx
 
 SCENARIO = Scenario((Leg(900, 3.2, heart_rate=150, power=240, climb_m=30), Pause(120),
                      Leg(900, 2.8, heart_rate=158, power=210, climb_m=-30)), record_every_s=3)

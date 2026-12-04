@@ -1,6 +1,6 @@
 [project]
-name = "wolftrail-engine"
-version = "0.1.1"
+name = "trailden-engine"
+version = "0.1.2"
 description = "Reads workout files into clean second-by-second data. Plain Python, no web code."
 requires-python = ">=3.12"
 dependencies = [
@@ -10,7 +10,7 @@ dependencies = [
 ]
 
 [project.scripts]
-wolftrail-engine = "wolftrail_engine.cli:main"
+trailden-engine = "trailden_engine.cli:main"
 
 [build-system]
 # uv's own build backend, bundled in the uv executable: building downloads nothing.

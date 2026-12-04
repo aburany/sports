@@ -13,12 +13,12 @@ import re
 from collections import Counter, defaultdict
 from xml.etree.ElementTree import Element
 
-from wolftrail_engine.errors import EngineError, ErrorCode, Stage
-from wolftrail_engine.loading import LoadedFile
-from wolftrail_engine.model import SourceFormat
-from wolftrail_engine.readers import xmlsafe
-from wolftrail_engine.readers.fit import decode_fit, fit_file_type
-from wolftrail_engine.version import ENGINE_VERSION
+from trailden_engine.errors import EngineError, ErrorCode, Stage
+from trailden_engine.loading import LoadedFile
+from trailden_engine.model import SourceFormat
+from trailden_engine.readers import xmlsafe
+from trailden_engine.readers.fit import decode_fit, fit_file_type
+from trailden_engine.version import ENGINE_VERSION
 
 _PLAIN_NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_.-]{0,63}|[0-9]{1,5}")
 _MAX_DEPTH = 8

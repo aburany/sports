@@ -19,7 +19,7 @@ from xml.sax.saxutils import escape
 
 from garmin_fit_sdk import Encoder, Profile
 
-from wolftrail_engine.geo import EARTH_RADIUS_M
+from trailden_engine.geo import EARTH_RADIUS_M
 
 _DEG_TO_SEMICIRCLE = 2**31 / 180.0
 
@@ -204,7 +204,7 @@ def to_gpx(scenario: Scenario) -> bytes:
     built = build(scenario)
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
-        '<gpx version="1.1" creator="wolftrail-engine synth" xmlns="http://www.topografix.com/GPX/1/1"'
+        '<gpx version="1.1" creator="trailden-engine synth" xmlns="http://www.topografix.com/GPX/1/1"'
         ' xmlns:gpxtpx="http://www.garmin.com/xmlschemas/TrackPointExtension/v1">',
         f"<trk><name>made-up</name><type>{escape(scenario.sport)}</type>",
     ]

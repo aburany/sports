@@ -1,4 +1,4 @@
-"""Command line: ``wolftrail-engine inspect FILE`` and ``wolftrail-engine structure FILE``.
+"""Command line: ``trailden-engine inspect FILE`` and ``trailden-engine structure FILE``.
 
 ``inspect`` shows your numbers (start time, distance, heart rate...): for your eyes only.
 ``structure`` and every error report show no values: safe to paste.
@@ -14,10 +14,10 @@ from dataclasses import asdict
 from datetime import datetime
 from pathlib import Path
 
-from wolftrail_engine.errors import EngineError
-from wolftrail_engine.loading import load_path
-from wolftrail_engine.pipeline import read_activity
-from wolftrail_engine.structure import describe
+from trailden_engine.errors import EngineError
+from trailden_engine.loading import load_path
+from trailden_engine.pipeline import read_activity
+from trailden_engine.structure import describe
 
 
 def _jsonable(value: object) -> object:
@@ -46,7 +46,7 @@ def _inspect(path: Path) -> dict[str, object]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="wolftrail-engine", description=__doc__,
+    parser = argparse.ArgumentParser(prog="trailden-engine", description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--debug", action="store_true",
                         help="on errors, also print the full traceback (may contain values from the file)")

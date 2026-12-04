@@ -7,10 +7,10 @@ import time
 
 import pytest
 
-from wolftrail_engine.errors import EngineError, ErrorCode
-from wolftrail_engine.loading import load_bytes
-from wolftrail_engine.pipeline import read_activity
-from wolftrail_engine.testing.synth import Leg, Scenario, to_fit, to_gpx
+from trailden_engine.errors import EngineError, ErrorCode
+from trailden_engine.loading import load_bytes
+from trailden_engine.pipeline import read_activity
+from trailden_engine.testing.synth import Leg, Scenario, to_fit, to_gpx
 
 FIT = to_fit(Scenario((Leg(600, 3.0, heart_rate=150),)))
 GPX = to_gpx(Scenario((Leg(600, 3.0, heart_rate=150),)))

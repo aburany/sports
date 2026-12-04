@@ -4,6 +4,6 @@ The engine is plain Python with no web or database code, so every number it prod
 recomputed from the original file when a formula improves.
 """
 
-from wolftrail_engine.version import ENGINE_VERSION
+from trailden_engine.version import ENGINE_VERSION
 
 __all__ = ["ENGINE_VERSION"]

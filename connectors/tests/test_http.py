@@ -11,8 +11,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import pytest
 
-from wolftrail_connectors.errors import ConnectorError, ErrorCode
-from wolftrail_connectors.http import USER_AGENT, Response, urllib_transport
+from trailden_connectors.errors import ConnectorError, ErrorCode
+from trailden_connectors.http import USER_AGENT, Response, urllib_transport
 
 
 @dataclass

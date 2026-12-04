@@ -1,11 +1,11 @@
-# wolftrail-engine
+# trailden-engine
 
 Reads workout files (FIT, GPX, TCX, also gzipped) into clean second-by-second data, with totals worked
 out by the engine and the file's own totals kept next to them. Plain Python: no web or database code.
 
 ```
-.venv/bin/wolftrail-engine inspect FILE     # summary with your values: for your eyes only
-.venv/bin/wolftrail-engine structure FILE   # what the file is made of, no values: safe to paste
+.venv/bin/trailden-engine inspect FILE     # summary with your values: for your eyes only
+.venv/bin/trailden-engine structure FILE   # what the file is made of, no values: safe to paste
 ```
 
 ## Rules the code keeps
@@ -55,7 +55,7 @@ out by the engine and the file's own totals kept next to them. Plain Python: no 
 ```
 
 Expected numbers in `tests/test_known_answers.py` are worked out by hand from the scenario (speed × time,
-sums of seconds), never computed by engine code. `wolftrail_engine.testing.synth` builds the made-up files
+sums of seconds), never computed by engine code. `trailden_engine.testing.synth` builds the made-up files
 (FIT through Garmin's encoder, GPX and TCX as text). It places points with the engine's own Earth
 radius, so `tests/test_reference_values.py` checks distance, time zones and positions against
 hand-written files and outside constants instead.
