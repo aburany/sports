@@ -26,8 +26,8 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlencode
 
-from sports_connectors.errors import ConnectorError, ErrorCode, status_error
-from sports_connectors.http import DEFAULT_TIMEOUT_S, Response, Transport, urllib_transport
+from wolftrail_connectors.errors import ConnectorError, ErrorCode, status_error
+from wolftrail_connectors.http import DEFAULT_TIMEOUT_S, Response, Transport, urllib_transport
 
 BASE_URL = "https://personal.connectapi.garmin.com"
 TOKEN_PATH = "/personalapitoken-service/personal-api/personal-api-key/token"  # noqa: S105 (a path)

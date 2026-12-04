@@ -13,7 +13,7 @@ from __future__ import annotations
 from collections.abc import Mapping
 from enum import StrEnum
 
-from sports_engine.version import ENGINE_VERSION
+from wolftrail_engine.version import ENGINE_VERSION
 
 
 class ErrorCode(StrEnum):

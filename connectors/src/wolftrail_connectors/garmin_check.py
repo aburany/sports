@@ -1,4 +1,4 @@
-"""``sports-garmin-check``: does the Personal API key work, and does Garmin send the full workout file?
+"""``wolftrail-garmin-check``: does the Personal API key work, and does Garmin send the full workout file?
 
 Run on the NAS through ``ops/garmin-check.sh``, which hands over the key without printing it.
 It prints counts, field names and yes/no only: no dates, names, places, ids or measured values, so
@@ -18,14 +18,14 @@ from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
 
-from sports_connectors.errors import ConnectorError, ErrorCode
-from sports_connectors.garmin import MAX_DOWNLOAD_BYTES, GarminClient
-from sports_connectors.http import Transport, urllib_transport
-from sports_engine.errors import EngineError
-from sports_engine.loading import LoadedFile, load_bytes
-from sports_engine.model import SourceFormat
-from sports_engine.pipeline import read_activity
-from sports_engine.structure import describe
+from wolftrail_connectors.errors import ConnectorError, ErrorCode
+from wolftrail_connectors.garmin import MAX_DOWNLOAD_BYTES, GarminClient
+from wolftrail_connectors.http import Transport, urllib_transport
+from wolftrail_engine.errors import EngineError
+from wolftrail_engine.loading import LoadedFile, load_bytes
+from wolftrail_engine.model import SourceFormat
+from wolftrail_engine.pipeline import read_activity
+from wolftrail_engine.structure import describe
 
 KEY_VARIABLE = "GARMIN_API_KEY"
 TOKEN_CACHE_NAME = "garmin-token.json"  # noqa: S105 (a file name)
@@ -52,7 +52,7 @@ Out = Callable[[str], None]
 
 def main(argv: list[str] | None = None, *, transport: Transport = urllib_transport,
          today: date | None = None, out: Out = print) -> int:
-    parser = argparse.ArgumentParser(prog="sports-garmin-check", description=__doc__,
+    parser = argparse.ArgumentParser(prog="wolftrail-garmin-check", description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--details", action="store_true",
                         help="also print the downloaded file's structure report (no values, safe to paste)")

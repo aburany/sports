@@ -19,11 +19,11 @@ from urllib.parse import parse_qs, urlsplit
 
 import pytest
 
-from sports_connectors import garmin_check
-from sports_connectors.errors import ConnectorError, ErrorCode
-from sports_connectors.garmin import BASE_URL, DOWNLOAD_PATH, SEARCH_PATH, TOKEN_PATH, GarminClient
-from sports_connectors.http import Response, _NoRedirects
-from sports_engine.testing.synth import Leg, Pause, Scenario, to_fit, to_gpx
+from wolftrail_connectors import garmin_check
+from wolftrail_connectors.errors import ConnectorError, ErrorCode
+from wolftrail_connectors.garmin import BASE_URL, DOWNLOAD_PATH, SEARCH_PATH, TOKEN_PATH, GarminClient
+from wolftrail_connectors.http import Response, _NoRedirects
+from wolftrail_engine.testing.synth import Leg, Pause, Scenario, to_fit, to_gpx
 
 NOW = datetime(2026, 12, 4, 12, 0, tzinfo=UTC).timestamp()
 TODAY = date(2026, 12, 4)

@@ -125,7 +125,7 @@ step_python() {
         /usr/local/bin/uv sync --locked --no-dev --no-editable --compile-bytecode) </dev/null >>"$LOG" 2>&1; then
         failed "python packages" "uv sync failed, see $LOG"; return 1
     fi
-    if ! as_app env HOME="$APP_HOME" "$VENV/bin/python" -c "import sports_engine, sports_connectors" </dev/null >>"$LOG" 2>&1; then
+    if ! as_app env HOME="$APP_HOME" "$VENV/bin/python" -c "import wolftrail_engine, wolftrail_connectors" </dev/null >>"$LOG" 2>&1; then
         failed "python packages" "the app user can't load them"; return 1
     fi
     ok "python packages"

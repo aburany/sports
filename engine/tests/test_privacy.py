@@ -18,12 +18,12 @@ from pathlib import Path
 
 import pytest
 
-from sports_engine import cli
-from sports_engine.errors import EngineError, ErrorCode
-from sports_engine.loading import load_bytes
-from sports_engine.pipeline import read_activity
-from sports_engine.structure import describe
-from sports_engine.testing.synth import Leg, Pause, Scenario, to_fit, to_gpx, to_tcx
+from wolftrail_engine import cli
+from wolftrail_engine.errors import EngineError, ErrorCode
+from wolftrail_engine.loading import load_bytes
+from wolftrail_engine.pipeline import read_activity
+from wolftrail_engine.structure import describe
+from wolftrail_engine.testing.synth import Leg, Pause, Scenario, to_fit, to_gpx, to_tcx
 
 MARKERS = ["987650123", "ZZMARKERZZ", "47.1234", "19.6543", "2031", "1999", "4321"]
 
@@ -108,7 +108,7 @@ def main_output(path: Path) -> dict[str, object]:
 
 
 def test_error_counts_refuse_anything_but_whole_numbers() -> None:
-    from sports_engine.errors import Stage
+    from wolftrail_engine.errors import Stage
 
     with pytest.raises(TypeError):
         EngineError(ErrorCode.INTERNAL, Stage.LOAD, {"name": "a value"})  # type: ignore[dict-item]

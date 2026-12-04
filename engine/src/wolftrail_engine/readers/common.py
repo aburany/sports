@@ -8,7 +8,7 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from typing import Literal
 
-from sports_engine.model import CHANNELS, DeviceTotals, PauseSource
+from wolftrail_engine.model import CHANNELS, DeviceTotals, PauseSource
 
 TimerEventKind = Literal["start", "stop"]
 

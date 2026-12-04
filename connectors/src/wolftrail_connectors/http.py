@@ -17,7 +17,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Protocol
 
-from sports_connectors.errors import ConnectorError, ErrorCode
+from wolftrail_connectors.errors import ConnectorError, ErrorCode
 
 DEFAULT_TIMEOUT_S = 30.0
 USER_AGENT = "training-app/0.1 (personal, read-only)"

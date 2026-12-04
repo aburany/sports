@@ -9,10 +9,10 @@ from itertools import pairwise
 import numpy as np
 import numpy.typing as npt
 
-from sports_engine.errors import EngineError, ErrorCode, Stage
-from sports_engine.geo import haversine_steps
-from sports_engine.model import CHANNELS, FloatArray, PauseSource, RawTrack
-from sports_engine.readers.common import ReaderOutput, TimerEventKind
+from wolftrail_engine.errors import EngineError, ErrorCode, Stage
+from wolftrail_engine.geo import haversine_steps
+from wolftrail_engine.model import CHANNELS, FloatArray, PauseSource, RawTrack
+from wolftrail_engine.readers.common import ReaderOutput, TimerEventKind
 
 # In GPX and TCX, a gap this long inside a segment is taken as a pause (they carry no timer events).
 # Watches with "smart recording" skip seconds, so shorter gaps are only missing samples.

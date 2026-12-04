@@ -4,18 +4,18 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from sports_engine.errors import EngineError, ErrorCode, Stage
-from sports_engine.loading import LoadedFile, load_bytes, load_path
-from sports_engine.model import Activity, FileIdentity, SourceFormat
-from sports_engine.readers.common import ReaderOutput
-from sports_engine.readers.fit import read_fit
-from sports_engine.readers.gpx import read_gpx
-from sports_engine.readers.tcx import read_tcx
-from sports_engine.resample import to_1hz
-from sports_engine.sports import family, is_indoor
-from sports_engine.summary import summarize
-from sports_engine.track import build_track
-from sports_engine.version import ENGINE_VERSION
+from wolftrail_engine.errors import EngineError, ErrorCode, Stage
+from wolftrail_engine.loading import LoadedFile, load_bytes, load_path
+from wolftrail_engine.model import Activity, FileIdentity, SourceFormat
+from wolftrail_engine.readers.common import ReaderOutput
+from wolftrail_engine.readers.fit import read_fit
+from wolftrail_engine.readers.gpx import read_gpx
+from wolftrail_engine.readers.tcx import read_tcx
+from wolftrail_engine.resample import to_1hz
+from wolftrail_engine.sports import family, is_indoor
+from wolftrail_engine.summary import summarize
+from wolftrail_engine.track import build_track
+from wolftrail_engine.version import ENGINE_VERSION
 
 
 def read_activity(source: Path | bytes) -> Activity:

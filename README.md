@@ -1,6 +1,6 @@
-# Training app
+# Wolftrail
 
-My own training app, a Strava alternative. It's personal for now and may become a product later.
+Wolftrail is my own training app, a Strava alternative. It's personal for now and may become a product later.
 
 - All my workouts in one place: the Strava and Garmin history, new Garmin workouts arriving by themselves,
   weight from Withings.

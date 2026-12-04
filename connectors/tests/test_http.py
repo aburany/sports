@@ -11,8 +11,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import pytest
 
-from sports_connectors.errors import ConnectorError, ErrorCode
-from sports_connectors.http import USER_AGENT, Response, urllib_transport
+from wolftrail_connectors.errors import ConnectorError, ErrorCode
+from wolftrail_connectors.http import USER_AGENT, Response, urllib_transport
 
 
 @dataclass

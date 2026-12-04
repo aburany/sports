@@ -1,15 +1,15 @@
 [project]
-name = "sports-connectors"
-version = "0.1.0"
+name = "wolftrail-connectors"
+version = "0.1.1"
 description = "Talks to outside services (Garmin first). Plain Python, no web code."
 requires-python = ">=3.12"
-dependencies = ["sports-engine"]
+dependencies = ["wolftrail-engine"]
 
 [project.scripts]
-sports-garmin-check = "sports_connectors.garmin_check:main"
+wolftrail-garmin-check = "wolftrail_connectors.garmin_check:main"
 
 [tool.uv.sources]
-sports-engine = { workspace = true }
+wolftrail-engine = { workspace = true }
 
 [build-system]
 # uv's own build backend, bundled in the uv executable: building downloads nothing.

@@ -6,8 +6,8 @@ from datetime import UTC, datetime
 
 import numpy as np
 
-from sports_engine.model import BoolArray, FloatArray, RawTrack, Streams1Hz, Summary
-from sports_engine.track import interval_ids
+from wolftrail_engine.model import BoolArray, FloatArray, RawTrack, Streams1Hz, Summary
+from wolftrail_engine.track import interval_ids
 
 # Altitude must move this far from the last turning point before it counts as climbing or descending.
 # Smoothing of noisy GPS altitude comes later; this only stops tiny wobbles from adding up.

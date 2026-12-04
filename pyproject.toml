@@ -1,13 +1,13 @@
 [project]
-name = "sports"
+name = "wolftrail"
 version = "0.0.0"
 description = "Workspace root of the training app. The code lives in the member packages."
 requires-python = ">=3.12"
-dependencies = ["sports-engine", "sports-connectors"]
+dependencies = ["wolftrail-engine", "wolftrail-connectors"]
 
 [tool.uv.sources]
-sports-engine = { workspace = true }
-sports-connectors = { workspace = true }
+wolftrail-engine = { workspace = true }
+wolftrail-connectors = { workspace = true }
 
 [tool.uv]
 package = false
@@ -41,12 +41,12 @@ select = ["E", "F", "W", "I", "B", "UP", "S", "BLE", "RET", "SIM", "PT", "RUF"]
 ignore = ["S101"]  # assert is fine in tests
 
 [tool.ruff.lint.isort]
-known-first-party = ["sports_engine", "sports_connectors"]
+known-first-party = ["wolftrail_engine", "wolftrail_connectors"]
 
 [tool.mypy]
 python_version = "3.12"
 strict = true
-packages = ["sports_engine", "sports_connectors"]
+packages = ["wolftrail_engine", "wolftrail_connectors"]
 mypy_path = "engine/src:connectors/src"
 
 [[tool.mypy.overrides]]

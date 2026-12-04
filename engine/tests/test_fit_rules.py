@@ -5,13 +5,13 @@ from __future__ import annotations
 import pytest
 from garmin_fit_sdk import CrcCalculator
 
-from sports_engine.errors import EngineError, ErrorCode
-from sports_engine.model import DeviceTotals, PauseSource
-from sports_engine.pipeline import read_activity
-from sports_engine.readers.common import ReaderOutput, SampleBuffer
-from sports_engine.readers.fit import integrity_ok
-from sports_engine.testing.synth import Leg, Scenario, to_fit
-from sports_engine.track import build_track
+from wolftrail_engine.errors import EngineError, ErrorCode
+from wolftrail_engine.model import DeviceTotals, PauseSource
+from wolftrail_engine.pipeline import read_activity
+from wolftrail_engine.readers.common import ReaderOutput, SampleBuffer
+from wolftrail_engine.readers.fit import integrity_ok
+from wolftrail_engine.testing.synth import Leg, Scenario, to_fit
+from wolftrail_engine.track import build_track
 
 FIT = to_fit(Scenario((Leg(600, 3.0, heart_rate=150),)))
 

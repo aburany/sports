@@ -22,4 +22,4 @@ exec systemd-run --quiet --pipe --wait --collect \
     --setenv=HOME="$APP_HOME" \
     --property=EnvironmentFile="$SECRETS" \
     --property=NoNewPrivileges=yes \
-    "$VENV/bin/sports-garmin-check" "$@"
+    "$VENV/bin/wolftrail-garmin-check" "$@"

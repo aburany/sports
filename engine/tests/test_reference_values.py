@@ -11,8 +11,8 @@ from datetime import UTC, datetime
 
 import pytest
 
-from sports_engine.pipeline import read_activity
-from sports_engine.testing.synth import Leg, Scenario, to_fit, to_gpx, to_tcx
+from wolftrail_engine.pipeline import read_activity
+from wolftrail_engine.testing.synth import Leg, Scenario, to_fit, to_gpx, to_tcx
 
 # One degree of latitude (or of longitude on the equator) on the mean-radius sphere, 6371.0088 km.
 # The WGS84 equatorial radius would give 111 319.5 m, so a wrong radius fails this.

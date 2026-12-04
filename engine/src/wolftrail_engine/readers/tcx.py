@@ -6,10 +6,10 @@ the timer ran. Only the first <Activity> is read; more are counted.
 
 from __future__ import annotations
 
-from sports_engine.errors import EngineError, ErrorCode, Stage
-from sports_engine.model import DeviceTotals, PauseSource
-from sports_engine.readers import xmlsafe
-from sports_engine.readers.common import ReaderOutput, SampleBuffer, parse_iso_time
+from wolftrail_engine.errors import EngineError, ErrorCode, Stage
+from wolftrail_engine.model import DeviceTotals, PauseSource
+from wolftrail_engine.readers import xmlsafe
+from wolftrail_engine.readers.common import ReaderOutput, SampleBuffer, parse_iso_time
 
 _EXTENSIONS = {"Speed", "Watts", "RunCadence"}
 
