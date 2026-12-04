@@ -3,10 +3,11 @@ name = "sports"
 version = "0.0.0"
 description = "Workspace root of the training app. The code lives in the member packages."
 requires-python = ">=3.12"
-dependencies = ["sports-engine"]
+dependencies = ["sports-engine", "sports-connectors"]
 
 [tool.uv.sources]
 sports-engine = { workspace = true }
+sports-connectors = { workspace = true }
 
 [tool.uv]
 package = false
@@ -21,13 +22,14 @@ exclude-newer = "2026-11-16T00:00:00Z"
 # Any build tool added later must come with a hash (tool.uv.build-constraint-dependencies).
 
 [tool.uv.workspace]
-members = ["engine"]
+members = ["engine", "connectors"]
 
 [dependency-groups]
 dev = [
     "pytest>=8",
     "ruff>=0.14",
     "mypy>=1.18",
+    "shellcheck-py>=0.10",
 ]
 
 [tool.ruff]
@@ -39,18 +41,18 @@ select = ["E", "F", "W", "I", "B", "UP", "S", "BLE", "RET", "SIM", "PT", "RUF"]
 ignore = ["S101"]  # assert is fine in tests
 
 [tool.ruff.lint.isort]
-known-first-party = ["sports_engine"]
+known-first-party = ["sports_engine", "sports_connectors"]
 
 [tool.mypy]
 python_version = "3.12"
 strict = true
-packages = ["sports_engine"]
-mypy_path = "engine/src"
+packages = ["sports_engine", "sports_connectors"]
+mypy_path = "engine/src:connectors/src"
 
 [[tool.mypy.overrides]]
 module = ["garmin_fit_sdk", "garmin_fit_sdk.*", "defusedxml", "defusedxml.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]
-testpaths = ["engine/tests"]
+testpaths = ["engine/tests", "connectors/tests", "ops/tests"]
 addopts = "-ra --strict-markers"

@@ -21,15 +21,17 @@ The plan is in my Obsidian vault: `Personal/Training App/Training App — Plan.m
 | Folder    | What                                                    | Session |
 |-----------|---------------------------------------------------------|---------|
 | `engine/` | The sports maths in plain Python, with no web code      | 1.1     |
+| `connectors/` | Outside services (Garmin first), no web code        | 1.2     |
 | `app/`    | Django, with a typed JSON API (Django Ninja)            | 1.2     |
-| `ops/`    | Setup and update scripts for the NAS copy               | 1.2     |
+| `ops/`    | Setup and update scripts for the NAS copy (see `ops/README.md`) | 1.2 |
 | `web/`    | React front end                                         | 1.5     |
 
 ## Status
 
 - Session 1.1 done: the engine reads FIT, GPX and TCX files into second-by-second data. See
   `engine/README.md`.
-- Next: session 1.2, the app on the NAS.
+- Session 1.2 under way: the NAS container's setup (`ops/bootstrap.sh`) and the Garmin key check
+  (`ops/garmin-check.sh`). Next: the Django app, the web address, updates and backups.
 
 ## Working on it
 
